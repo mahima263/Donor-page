@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giving Circles — IIT Kanpur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+:root{
+  --mahogany:#421E18;
+  --mahogany-deep:#2B120E;
+  --brick:#AB4531;
+  --brick-dark:#8F3423;
+  --gold:#C9943A;
+  --champagne:#FCE2C5;
+  --cream:#FBF7F2;
+  --warm:#F4EBE1;
+  --ink:#3A2A24;
+  --muted:#6E5A50;
+  --line:#E7D9C9;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  font-family:'Inter',sans-serif;
+  color:var(--ink);
+  background:var(--cream);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.font-display{font-family:'Fraunces',serif}
+img{max-width:100%}
+a{text-decoration:none}
+
+/* ---------- reveal animations ---------- */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}
+.reveal.d2{transition-delay:.24s}
+.reveal.d3{transition-delay:.36s}
+.reveal.d4{transition-delay:.48s}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{animation:none!important;transition:none!important}
+}
+
+/* ---------- eyebrow ---------- */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.75rem;
+  font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--brick);
+}
+.eyebrow::before,.eyebrow::after{content:"";width:26px;height:1px;background:currentColor;opacity:.8}
+.eyebrow.on-dark{color:var(--champagne)}
+.rule-under{width:64px;height:2px;background:var(--brick);margin:1.4rem auto 2.2rem}
+
+/* ---------- navbar ---------- */
+.gc-nav{
+  background:var(--cream);
+  border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:1030;
+  transition:box-shadow .3s ease;
+}
+.gc-nav.scrolled{box-shadow:0 8px 30px rgba(66,30,24,.08)}
+.brand-logo{height:46px;width:auto;display:block}
+.brand-divider{width:1px;height:32px;background:var(--line);margin:0 .95rem}
+.brand-name{font-family:'Fraunces',serif;font-weight:600;font-size:1.15rem;color:var(--mahogany);white-space:nowrap}
+@media(max-width:575.98px){
+  .brand-logo{height:38px}
+  .brand-divider{margin:0 .7rem}
+  .brand-name{font-size:1rem}
+}
+.gc-nav .nav-link{
+  color:var(--ink);font-size:.9rem;font-weight:500;
+  padding:.55rem .95rem!important;position:relative;
+  transition:color .25s;
+}
+.gc-nav .nav-link::after{
+  content:"";position:absolute;left:.95rem;right:.95rem;bottom:.2rem;height:2px;
+  background:var(--brick);transform:scaleX(0);transform-origin:left;
+  transition:transform .3s ease;
+}
+.gc-nav .nav-link:hover{color:var(--brick)}
+.gc-nav .nav-link:hover::after,.gc-nav .nav-link.active::after{transform:scaleX(1)}
+.gc-nav .nav-link.active{color:var(--brick)}
+.navbar-toggler{border:1px solid var(--line)}
+.navbar-toggler:focus{box-shadow:0 0 0 3px rgba(171,69,49,.25)}
+
+/* ---------- buttons ---------- */
+.btn-brick{
+  background:var(--brick);color:#fff;border:1px solid var(--brick);
+  font-size:.88rem;font-weight:600;padding:.8rem 1.5rem;border-radius:6px;
+  transition:background .25s,transform .25s,box-shadow .25s;
+}
+.btn-brick:hover{background:var(--brick-dark);color:#fff;transform:translateY(-2px);box-shadow:0 12px 26px rgba(143,52,35,.32)}
+.btn-ghost-light{
+  background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);
+  font-size:.88rem;font-weight:600;padding:.8rem 1.5rem;border-radius:6px;
+  transition:background .25s,border-color .25s,transform .25s;
+}
+.btn-ghost-light:hover{background:rgba(255,255,255,.12);border-color:#fff;color:#fff;transform:translateY(-2px)}
+.btn-brick:focus-visible,.btn-ghost-light:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;
+  background:var(--mahogany-deep);
+  color:#fff;
+  overflow:hidden;
+}
+.hero-media{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(90deg, rgba(20,10,7,.62) 0%, rgba(20,10,7,.42) 40%, rgba(20,10,7,.18) 72%, rgba(20,10,7,.05) 100%),
+    url('https://iitk.ac.in/data/media/landing_pages/iitk-building-overlay.jpg') center/cover no-repeat,
+    radial-gradient(1100px 620px at 78% 40%, #5A2F1C 0%, #2B120E 60%, #160A07 100%);
+}
+.hero-inner{position:relative;z-index:2;padding:7.5rem 0 8.5rem}
+.hero h1{
+  font-size:clamp(2.5rem,5.2vw,4.1rem);
+  font-weight:600;line-height:1.12;letter-spacing:-.01em;
+}
+.hero h1 .accent{font-style:italic;color:var(--champagne)}
+.hero-rule{width:52px;height:2px;background:var(--brick);margin:1.9rem 0}
+.hero p{max-width:430px;color:rgba(255,255,255,.82);font-size:.95rem;line-height:1.85}
+@media(max-width:767.98px){
+  .hero-inner{padding:5rem 0 6rem}
+}
+
+/* ---------- section paddings ---------- */
+.section-pad{padding:6rem 0}
+@media(max-width:767.98px){.section-pad{padding:4rem 0}}
+
+/* ---------- why ---------- */
+.why{background:var(--cream);position:relative;overflow:hidden}
+.dot-grid{
+  position:absolute;width:130px;height:230px;opacity:.5;
+  background-image:radial-gradient(var(--line) 1.6px,transparent 1.6px);
+  background-size:16px 16px;
+}
+.dot-grid.left{left:0;top:22%}
+.dot-grid.right{right:0;bottom:14%}
+.why h2{font-size:clamp(2rem,3.6vw,2.7rem);font-weight:600;color:var(--ink)}
+.why .rule-left{width:64px;height:2px;background:var(--brick);margin:1.4rem 0 2rem}
+.why .lede{
+  font-family:'Fraunces',serif;font-weight:600;color:var(--brick);
+  font-size:clamp(1.1rem,1.9vw,1.35rem);line-height:1.6;margin:0 0 1.5rem;
+}
+.why .body-copy{color:var(--muted);font-size:.95rem;line-height:2;margin:0}
+.why-content{max-width:560px}
+.why-img{
+  position:relative;border-radius:20px;overflow:hidden;
+  box-shadow:0 30px 70px rgba(66,30,24,.18);
+}
+.why-img img{
+  display:block;width:100%;height:480px;object-fit:cover;
+  transition:transform .8s cubic-bezier(.22,.61,.36,1);
+}
+.why-img:hover img{transform:scale(1.05)}
+@media(max-width:991.98px){
+  .why-content{max-width:100%}
+  .why-img img{height:360px}
+}
+
+/* ---------- circles diagram ---------- */
+.circles{background:var(--warm)}
+.circles h2{font-size:clamp(2rem,3.6vw,2.7rem);font-weight:600}
+.circles .intro{max-width:780px;margin:1.4rem auto 0;color:var(--muted);font-size:.93rem;line-height:1.9}
+.orbit-wrap{
+  position:relative;width:100%;margin:3.5rem auto 0;height:660px;
+}
+.orbit-ring{
+  position:absolute;left:7%;right:7%;top:50%;transform:translateY(-50%);
+  height:560px;border-radius:50%;
+  border:1.5px dashed rgba(171,69,49,.5);
+}
+.orbit-ring i{
+  position:absolute;width:9px;height:9px;border-radius:50%;background:var(--brick);
+}
+.orbit-ring i:nth-child(1){top:-4.5px;left:calc(50% - 4.5px)}
+.orbit-ring i:nth-child(2){bottom:-4.5px;left:calc(50% - 4.5px)}
+.orbit-ring i:nth-child(3){left:-4.5px;top:calc(50% - 4.5px)}
+.orbit-ring i:nth-child(4){right:-4.5px;top:calc(50% - 4.5px)}
+.hub{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:330px;height:330px;border-radius:50%;background:#fff;
+  box-shadow:0 26px 60px rgba(66,30,24,.14);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:2.4rem;z-index:3;
+}
+.hub .icon svg{width:52px;height:52px;color:var(--brick)}
+.hub h3{font-size:1.45rem;font-weight:600;margin:.9rem 0 .7rem;line-height:1.25}
+.hub p{font-size:.82rem;color:var(--muted);line-height:1.8;margin:0}
+.sat{
+  position:absolute;width:212px;height:212px;border-radius:50%;background:#fff;
+  box-shadow:0 18px 42px rgba(66,30,24,.12);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:1.4rem;z-index:4;color:inherit;
+  transition:transform .4s cubic-bezier(.34,1.4,.5,1),box-shadow .4s ease;
+}
+.sat:hover,.sat:focus-visible{transform:translateY(-8px) scale(1.05);box-shadow:0 30px 60px rgba(66,30,24,.22);outline:none}
+.sat h4{font-size:1.18rem;font-weight:600;margin:0;line-height:1.35}
+.sat .tick{width:18px;height:2px;background:var(--brick);margin:.65rem 0;transition:width .35s ease}
+.sat:hover .tick,.sat:focus-visible .tick{width:34px}
+.sat small{font-size:.76rem;color:var(--muted);letter-spacing:.02em}
+.sat .explore{
+  display:inline-flex;align-items:center;gap:.32rem;margin-top:.6rem;
+  font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brick);
+  max-height:0;opacity:0;overflow:hidden;
+  transition:max-height .35s ease,opacity .3s ease,margin-top .35s ease;
+}
+.sat:hover .explore,.sat:focus-visible .explore{max-height:24px;opacity:1;margin-top:.7rem}
+.sat .explore svg{width:13px;height:13px;transition:transform .3s ease}
+.sat:hover .explore svg,.sat:focus-visible .explore svg{transform:translateX(3px)}
+.sat.tl{left:8%;top:44px}
+.sat.tr{right:8%;top:44px}
+.sat.bl{left:12%;bottom:44px}
+.sat.br{right:12%;bottom:44px}
+@media(min-width:1500px){
+  .sat.tl{left:11%}
+  .sat.tr{right:11%}
+  .sat.bl{left:16%}
+  .sat.br{right:16%}
+}
+@media(max-width:991.98px){
+  .orbit-wrap{height:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;max-width:520px}
+  .orbit-ring{display:none}
+  .hub{position:static;transform:none;grid-column:1/-1;width:100%;max-width:360px;height:auto;border-radius:26px;margin:0 auto;padding:2.2rem 1.8rem;aspect-ratio:auto}
+  .sat{position:static;width:100%;height:auto;aspect-ratio:1/1;max-width:250px;margin:0 auto}
+  .sat .explore{max-height:24px;opacity:1;margin-top:.7rem}
+}
+@media(max-width:420px){
+  .sat{aspect-ratio:auto;border-radius:22px;padding:1.6rem 1rem}
+}
+
+/* ---------- voices ---------- */
+.voices{
+  position:relative;color:#fff;overflow:hidden;
+  background:
+    linear-gradient(rgba(14,7,5,.82),rgba(14,7,5,.82)),
+    url('https://iitk.ac.in/data/media/landing_pages/iitk-building-overlay%20%281%29_0.jpg') center/cover no-repeat,
+    radial-gradient(900px 500px at 50% 20%, #4A2617 0%, #1A0C08 70%);
+}
+.voices h2{font-size:clamp(1.9rem,3.4vw,2.5rem);font-weight:600}
+.rule-under.light{background:rgba(255,255,255,.85);margin-bottom:0}
+.quote-stage{position:relative;max-width:720px;margin:3rem auto 0}
+.quote-card{
+  background:var(--cream);color:var(--ink);border-radius:14px;
+  padding:2.6rem 2.8rem 2.2rem;box-shadow:0 30px 70px rgba(0,0,0,.35);
+  min-height:250px;position:relative;
+}
+.quote-card .qmark{
+  font-family:'Fraunces',serif;font-size:3.4rem;line-height:1;color:var(--brick);
+  position:absolute;top:1.2rem;left:2.6rem;
+}
+.quote-slide{display:none}
+.quote-slide.active{display:block;animation:fadeSwap .55s ease}
+@keyframes fadeSwap{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.quote-text{
+  font-family:'Fraunces',serif;font-weight:500;font-size:1.12rem;line-height:1.7;
+  margin:2.4rem 0 1.8rem;
+}
+.quote-who strong{display:block;font-size:.78rem;font-weight:700;letter-spacing:.02em}
+.quote-who span{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.q-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:46px;height:46px;border-radius:50%;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);
+  color:#fff;display:grid;place-items:center;cursor:pointer;
+  transition:background .25s,transform .25s;z-index:5;
+}
+.q-arrow:hover{background:var(--brick);border-color:var(--brick);transform:translateY(-50%) scale(1.07)}
+.q-arrow.prev{left:-78px}
+.q-arrow.next{right:-78px}
+.q-arrow:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:860px){
+  .q-arrow.prev{left:8px}
+  .q-arrow.next{right:8px}
+  .quote-card{padding:2.4rem 1.6rem 2rem}
+  .quote-card .qmark{left:1.6rem}
+}
+.q-dots{display:flex;gap:.55rem;justify-content:center;margin-top:1.8rem}
+.q-dot{
+  width:9px;height:9px;border-radius:50%;border:0;padding:0;
+  background:rgba(255,255,255,.45);cursor:pointer;transition:background .25s,transform .25s;
+}
+.q-dot.active{background:var(--brick);transform:scale(1.2)}
+
+/* ---------- contact ---------- */
+.contact{background:var(--cream);position:relative;overflow:hidden}
+.contact h2{font-size:clamp(2rem,3.6vw,2.6rem);font-weight:600;color:var(--brick)}
+.contact .sub{max-width:620px;color:var(--muted);font-size:.93rem;line-height:1.9;margin-top:1.1rem}
+.c-item{display:flex;flex-direction:column;align-items:center;gap:.9rem;text-align:center}
+.c-icon{
+  width:64px;height:64px;border-radius:50%;background:#fff;flex:0 0 auto;
+  box-shadow:0 12px 28px rgba(66,30,24,.12);
+  display:grid;place-items:center;color:var(--brick);
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.c-item:hover .c-icon{transform:translateY(-4px);box-shadow:0 18px 36px rgba(66,30,24,.18)}
+.c-icon svg{width:26px;height:26px}
+.c-item strong{display:block;font-size:.9rem;font-weight:700;margin-bottom:.2rem}
+.c-item span,.c-item a{font-size:.85rem;color:var(--muted);line-height:1.6}
+.c-item a:hover{color:var(--brick)}
+
+/* ---------- footer ---------- */
+.footer{background:var(--mahogany);color:rgba(255,255,255,.85)}
+.footer-logo{height:52px;width:auto;filter:brightness(0) invert(1);opacity:.95}
+.footer .brand-name{color:#fff;font-family:'Fraunces',serif;font-weight:600;font-size:1.1rem}
+.footer .tagline{font-family:'Fraunces',serif;font-style:italic;color:var(--gold);font-size:.92rem}
+.footer h6{font-size:.82rem;font-weight:700;color:#fff;margin-bottom:1.1rem}
+.footer ul{list-style:none;padding:0;margin:0}
+.footer ul li{margin-bottom:.6rem}
+.footer ul a{color:rgba(255,255,255,.72);font-size:.82rem;transition:color .25s,padding-left .25s}
+.footer ul a:hover{color:var(--champagne);padding-left:4px}
+.socials{display:flex;gap:.7rem}
+.socials a{
+  width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.4);
+  display:grid;place-items:center;color:#fff;
+  transition:background .25s,border-color .25s,transform .25s;
+}
+.socials a:hover{background:var(--brick);border-color:var(--brick);transform:translateY(-3px)}
+.socials svg{width:16px;height:16px}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);
+  font-size:.75rem;color:rgba(255,255,255,.55);
+  padding:1.1rem 0;
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg gc-nav" id="gcNav">
+  <div class="container-fluid px-4 px-lg-5">
+    <a class="navbar-brand d-flex align-items-center" href="#top">
+      <img src="IITK Logo.png" alt="Indian Institute of Technology Kanpur" class="brand-logo">
+      
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#gcMenu" aria-controls="gcMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="gcMenu">
+      <ul class="navbar-nav align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#why">About</a></li>
+        <li class="nav-item"><a class="nav-link active" href="#circles">Giving Circles</a></li>
+        <li class="nav-item"><a class="nav-link" href="#voices">Donor Reflections</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="hero-media"></div>
+  <div class="container-fluid px-4 px-lg-5 hero-inner">
+    <div class="row">
+      <div class="col-lg-7 col-xl-6">
+        <h1 class="reveal">Recognising those<br>who build<br><span class="accent">IIT Kanpur&rsquo;s</span> future</h1>
+        <div class="hero-rule reveal d1"></div>
+        <p class="reveal d2">Recognition is how we honour belief with the seriousness it deserves &ndash; not a transaction acknowledged, but a relationship sustained.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4 reveal d3">
+          <a href="#circles" class="btn-brick">Explore the Giving Circles</a>
+          <a href="#why" class="btn-ghost-light">Why we recognise</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= WHY WE RECOGNISE ================= -->
+<section class="why section-pad" id="why">
+  <div class="dot-grid right"></div>
+  <div class="container-fluid px-4 px-lg-5 position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 order-lg-1 order-2">
+        <div class="why-img reveal">
+          <img src="https://iitk.ac.in/data/media/landing_pages/iitk-building-overlay%20%281%29_0.jpg" alt="IIT Kanpur campus" loading="lazy">
+        </div>
+      </div>
+      <div class="col-lg-6 order-lg-2 order-1">
+        <div class="why-content">
+          <span class="eyebrow reveal">About the Programme</span>
+          <h2 class="mt-3 reveal d1">Why we recognise</h2>
+          <div class="rule-left reveal d1"></div>
+          <p class="lede reveal d2">At IIT Kanpur, giving is more than an act of support. It is an act of belief in what an institution can make possible.</p>
+          <p class="body-copy reveal d3">Recognition is how we honour that belief with the seriousness it deserves &ndash; not as a transaction acknowledged, but as a relationship sustained. It is our commitment to stewardship that lasts well beyond a single gift, and to keeping every supporter close to the work their generosity makes real.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GIVING CIRCLES ================= -->
+<section class="circles section-pad" id="circles">
+  <div class="container-fluid px-4 px-lg-5 text-center">
+    <span class="eyebrow reveal">Giving Circles</span>
+    <h2 class="mt-3 reveal d1">Recognising the scale of giving</h2>
+    <p class="intro reveal d2">Our Giving Circles recognise the scale of a donor&rsquo;s cumulative commitment to IIT Kanpur. The story of each gift is shaped by the purpose it serves &ndash; the circle simply marks the depth of that commitment over time.</p>
+
+    <div class="orbit-wrap reveal d2" id="orbitWrap">
+      <div class="orbit-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+      <div class="hub">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 18h16M5 18V10M9 18V10M15 18V10M19 18V10M2.5 10h19L12 3.5 2.5 10Z"/><path d="M12 6.5h.01"/></svg>
+        </span>
+        <h3>Every circle<br>tells a bigger story</h3>
+        <p>Your cumulative giving becomes part of a legacy that empowers generations of students, researchers and innovators.</p>
+      </div>
+
+      <a class="sat tl" href="chairmans-circle.html">
+        <h4>Chairman&rsquo;s<br>Circle</h4>
+        <span class="tick"></span>
+        <small>Highest level</small>
+        <span class="explore">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="sat tr" href="directors-circle.html">
+        <h4>Director&rsquo;s<br>Circle</h4>
+        <span class="tick"></span>
+        <small>Leadership level</small>
+        <span class="explore">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="sat bl" href="deans-circle.html">
+        <h4>Dean&rsquo;s<br>Circle</h4>
+        <span class="tick"></span>
+        <small>Major gift level</small>
+        <span class="explore">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="sat br" href="champions-circle.html">
+        <h4>Champions<br>Circle</h4>
+        <span class="tick"></span>
+        <small>High-impact level</small>
+        <span class="explore">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+      </a>
+    </div>
+
+    <a href="#contact" class="btn-brick mt-5 d-inline-block reveal d3">Explore all Giving Circles</a>
+  </div>
+</section>
+
+<!-- ================= VOICES OF GIVING ================= -->
+<section class="voices section-pad" id="voices">
+  <div class="container-fluid px-4 px-lg-5 text-center">
+    <span class="eyebrow on-dark reveal">Donor Reflections</span>
+    <h2 class="mt-3 reveal d1">Voices of giving</h2>
+    <div class="rule-under light mx-auto reveal d1"></div>
+
+    <div class="quote-stage reveal d2">
+      <button class="q-arrow prev" id="qPrev" aria-label="Previous reflection">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+
+      <div class="quote-card text-start">
+        <span class="qmark" aria-hidden="true">&ldquo;</span>
+        <div class="quote-slide active">
+          <p class="quote-text">IIT Kanpur shaped the way I think and contribute. Giving back is how I help future students reach the same opportunity.</p>
+          <div class="quote-who"><strong>Alumni Donor</strong><span>Graduate of the Institute</span></div>
+        </div>
+        <div class="quote-slide">
+          <p class="quote-text">What stays with me is not the gift itself, but the relationship the Institute has sustained with me ever since.</p>
+          <div class="quote-who"><strong>Alumni Donor</strong><span>Graduate of the Institute</span></div>
+        </div>
+        <div class="quote-slide">
+          <p class="quote-text">Supporting research at my alma mater lets me stand behind ideas that will outlast all of us.</p>
+          <div class="quote-who"><strong>Alumni Donor</strong><span>Graduate of the Institute</span></div>
+        </div>
+        <div class="quote-slide">
+          <p class="quote-text">Every visit back to campus reminds me why I give &ndash; belief in this place is the best investment I have made.</p>
+          <div class="quote-who"><strong>Alumni Donor</strong><span>Graduate of the Institute</span></div>
+        </div>
+      </div>
+
+      <button class="q-arrow next" id="qNext" aria-label="Next reflection">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+
+    <div class="q-dots" id="qDots" role="tablist" aria-label="Reflections"></div>
+  </div>
+</section>
+
+<!-- ================= GET IN TOUCH ================= -->
+<section class="contact section-pad" id="contact">
+  <div class="container-fluid px-4 px-lg-5 position-relative text-center">
+    <h2 class="reveal">Get in touch</h2>
+    <p class="sub reveal d1 mx-auto">We would love to hear from you. Whether you have a question about Giving Circles or want to discuss your giving journey, our team is here to help.</p>
+
+    <div class="row g-4 mt-3 justify-content-center">
+      <div class="col-md-4 reveal d1">
+        <div class="c-item">
+          <span class="c-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </span>
+          <div>
+            <strong>Email us</strong>
+            <a href="mailto:givings@iitk.ac.in">givings@iitk.ac.in</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal d2">
+        <div class="c-item">
+          <span class="c-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>
+          </span>
+          <div>
+            <strong>Call us</strong>
+            <a href="tel:+915122596631">+91 512 259 6631</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal d3">
+        <div class="c-item">
+          <span class="c-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <div>
+            <strong>Visit us</strong>
+            <span>IIT Kanpur, Kanpur 208016,<br>Uttar Pradesh, India</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container-fluid px-4 px-lg-5 py-5">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <img src="IITK Logo.png" alt="Indian Institute of Technology Kanpur" class="footer-logo mb-3">
+        <div class="brand-name mb-1">Giving Circles</div>
+        <p class="tagline mb-0">Honouring belief. Building the future.</p>
+      </div>
+      <div class="col-6 col-lg-2 offset-lg-1">
+        <h6>Quick Links</h6>
+        <ul>
+          <li><a href="#why">About</a></li>
+          <li><a href="#circles">Giving Circles</a></li>
+          <li><a href="#voices">Donor Reflections</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Resources</h6>
+        <ul>
+          <li><a href="#">Ways to Give</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <h6>Stay Connected</h6>
+        <div class="socials">
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.24 8.25h4.52V23H.24V8.25ZM8.34 8.25h4.33v2.01h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.51v-7.16c0-1.71-.03-3.9-2.38-3.9-2.38 0-2.75 1.86-2.75 3.78V23H8.34V8.25Z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01" stroke-linecap="round" stroke-width="2.6"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 7.2a3 3 0 0 0-2.1-2.1C19.5 4.5 12 4.5 12 4.5s-7.5 0-9.4.6A3 3 0 0 0 .5 7.2 31 31 0 0 0 0 12c0 1.6.16 3.2.5 4.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.34-1.6.5-3.2.5-4.8s-.16-3.2-.5-4.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg></a>
+          <a href="mailto:givings@iitk.ac.in" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container-fluid px-4 px-lg-5">&copy; 2025 IIT Kanpur. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* nav shadow on scroll */
+const nav = document.getElementById('gcNav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 10), {passive:true});
+
+/* fade-up reveal */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:.15});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* active nav highlight on scroll */
+const sections = ['why','circles','voices','contact'];
+const links = [...document.querySelectorAll('.gc-nav .nav-link')];
+const secIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting){
+      links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+    }
+  });
+}, {rootMargin:'-40% 0px -55% 0px'});
+sections.forEach(id => { const s = document.getElementById(id); if (s) secIO.observe(s); });
+
+/* collapse mobile menu after click */
+document.querySelectorAll('#gcMenu .nav-link').forEach(l => l.addEventListener('click', () => {
+  const c = document.getElementById('gcMenu');
+  if (c.classList.contains('show')) bootstrap.Collapse.getInstance(c)?.hide();
+}));
+
+/* quote carousel */
+const slides = [...document.querySelectorAll('.quote-slide')];
+const dotsWrap = document.getElementById('qDots');
+let qi = 0, qTimer;
+slides.forEach((_, i) => {
+  const b = document.createElement('button');
+  b.className = 'q-dot' + (i === 0 ? ' active' : '');
+  b.setAttribute('aria-label', 'Reflection ' + (i + 1));
+  b.addEventListener('click', () => go(i, true));
+  dotsWrap.appendChild(b);
+});
+const dots = [...dotsWrap.children];
+function go(i, manual){
+  qi = (i + slides.length) % slides.length;
+  slides.forEach((s, k) => s.classList.toggle('active', k === qi));
+  dots.forEach((d, k) => d.classList.toggle('active', k === qi));
+  if (manual) restart();
+}
+function restart(){ clearInterval(qTimer); qTimer = setInterval(() => go(qi + 1), 6000); }
+document.getElementById('qPrev').addEventListener('click', () => go(qi - 1, true));
+document.getElementById('qNext').addEventListener('click', () => go(qi + 1, true));
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) restart();
+</script>
+</body>
+</html>
